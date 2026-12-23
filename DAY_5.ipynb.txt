@@ -1,0 +1,562 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "source": [
+        " **Question 1**\n",
+        " A college wants to develop a simple student marks management system. Every student has to write examinations in five subjects: Python, Java, Database Management Systems, Operating Systems and Computer Networks.\n",
+        "\n",
+        "The faculty wants to maintain the marks of each student and calculate their academic performance. Instead of creating separate variables for every subject, the program should store all marks in a single list.\n",
+        "\n",
+        "Requirements:\n",
+        "1. Ask the user to enter the student's name.\n",
+        "2. Ask the user to enter marks in five subjects and store them in a list.\n",
+        "3. Display all subject marks.\n",
+        "4. Calculate and display the total marks.\n",
+        "5. Calculate the average marks.\n",
+        "6. Find the highest and lowest marks.\n",
+        "7. Count how many subjects have marks greater than or equal to 80.\n",
+        "8. Display the marks in ascending order.\n",
+        "9. Display the marks in descending order.\n",
+        "10. Ask the user whether they want to update any subject mark.\n",
+        "11. If yes, accept the subject position and new mark and update the list.\n",
+        "12. Display the final marks after updating.\n",
+        "Expected Concepts: append(), sum(), len(), max(), min(), sort(), indexing, updating list elements."
+      ],
+      "metadata": {
+        "id": "w4fGnM9szXkR"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "dz8BrAmolOTw"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "\n",
+        "student_name = input(\"Enter student name: \")\n",
+        "\n",
+        "marks = list(map(int, input(\"Enter five marks: \").split(\",\")))\n",
+        "\n",
+        "print(\"Subject marks:\", marks)\n",
+        "print(\"Total marks:\", sum(marks))\n",
+        "print(\"Average marks:\", sum(marks)/len(marks))\n",
+        "print(\"Highest marks:\", max(marks))\n",
+        "print(\"Lowest marks:\", min(marks))\n",
+        "\n",
+        "count = 0\n",
+        "\n",
+        "for i in marks:\n",
+        "    if i >= 80:\n",
+        "        count += 1\n",
+        "\n",
+        "print(\"Subjects with marks >= 80:\", count)\n",
+        "\n",
+        "print(\"Ascending order:\", sorted(marks))\n",
+        "print(\"Descending order:\", sorted(marks, reverse=True))\n",
+        "\n",
+        "choice = input(\"Do you want to update marks? (yes/no): \")\n",
+        "\n",
+        "if choice.lower() == \"yes\":\n",
+        "    pos = int(input(\"Enter position: \"))\n",
+        "    new_mark = int(input(\"Enter new mark: \"))\n",
+        "\n",
+        "    marks[pos-1] = new_mark\n",
+        "\n",
+        "print(\"Final Marks:\", marks)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "TWZyoH3Kgshm",
+        "outputId": "e8eadfd1-51d7-44d4-f09b-8e71be0fe2ec"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter student name: Ravi\n",
+            "Enter five marks: 12,34,56,78,90\n",
+            "Subject marks: [12, 34, 56, 78, 90]\n",
+            "Total marks: 270\n",
+            "Average marks: 54.0\n",
+            "Highest marks: 90\n",
+            "Lowest marks: 12\n",
+            "Subjects with marks >= 80: 1\n",
+            "Ascending order: [12, 34, 56, 78, 90]\n",
+            "Descending order: [90, 78, 56, 34, 12]\n",
+            "Do you want to update marks? (yes/no): yes\n",
+            "Enter position: 2\n",
+            "Enter new mark: 45\n",
+            "Final Marks: [12, 45, 56, 78, 90]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        " **Question 2**\n",
+        " An online shopping company wants to develop a shopping cart feature. Whenever customers browse products, they can add products to their shopping cart. They may also remove products if they change their minds.\n",
+        "\n",
+        "You are assigned to develop the shopping cart functionality using Python lists.\n",
+        "\n",
+        "Requirements:\n",
+        "1. Initially, create an empty shopping cart.\n",
+        "2. Ask the customer how many products they want to purchase.\n",
+        "3. Accept product names one by one and add them to the cart.\n",
+        "4. Display all products in the cart.\n",
+        "5. Display the total number of products.\n",
+        "6. Allow the customer to add another product.\n",
+        "7. Allow the customer to remove a product by entering its name.\n",
+        "8. Check whether a particular product is available in the cart.\n",
+        "9. Display the products in alphabetical order.\n",
+        "10. Display the first three products using slicing.\n",
+        "11. Display the last two products using negative slicing.\n",
+        "12. Display the final shopping cart.\n",
+        "Expected Concepts: append(), remove(), insert(), sort(), len(), membership operator, indexing and slicing."
+      ],
+      "metadata": {
+        "id": "MJyHNZVfz-AK"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "cart_items=[]\n",
+        "no_of_products=int(input(\"Enter number of products:\"))\n",
+        "for i in range (no_of_products):\n",
+        " accepting_products=input(\"Enter product:\")\n",
+        " cart_items.append(accepting_products)\n",
+        "print(\"Shopping cart:,cart_items\")\n",
+        "print(\"Total products:\",len(cart_items))\n",
+        "new_item=input(\"Add another product:\")\n",
+        "cart_items.append(new_item)\n",
+        "remove_product=input(\"Remove a product:\")\n",
+        "if remove_product in cart_items:\n",
+        "  cart_items.remove(remove_product)\n",
+        "else:\n",
+        "  print(\"not found\")\n",
+        "search_item=input(\"Enter product to search:\")\n",
+        "if search_item  in cart_items:\n",
+        "  print(\"product is available\")\n",
+        "else:\n",
+        "  print(\"product is not available\")\n",
+        "print(\"Alphabetical order:\",sorted(cart_items))\n",
+        "print(\"First 3 products:\",cart_items[:3])\n",
+        "print(\"last two products:\",cart_items[-2:])\n",
+        "print(\"Final shopping cart:\",cart_items)\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "pKU8IU20lM9a",
+        "outputId": "a051f755-4e01-4a8f-c502-e1be01332abd"
+      },
+      "execution_count": 14,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter number of products:5\n",
+            "Enter product:laptop\n",
+            "Enter product:mouse\n",
+            "Enter product:keyboard\n",
+            "Enter product:mointor\n",
+            "Enter product:usb\n",
+            "Shopping cart:,cart_items\n",
+            "Total products: 5\n",
+            "Add another product:mobile\n",
+            "Remove a product:mouse\n",
+            "Enter product to search:mobile\n",
+            "product is available\n",
+            "Alphabetical order: ['keyboard', 'laptop', 'mobile', 'mointor', 'usb']\n",
+            "First 3 products: ['laptop', 'keyboard', 'mointor']\n",
+            "last two products: ['usb', 'mobile']\n",
+            "Final shopping cart: ['laptop', 'keyboard', 'mointor', 'usb', 'mobile']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        " *Question 3*\n",
+        " A software company wants to maintain employee attendance for an entire working week. The HR department wants to know which employees attended the office and which employees were absent.\n",
+        "\n",
+        "Develop a Python program to maintain the attendance information of an employee for five working days.\n",
+        "\n",
+        "Requirements:\n",
+        "1. Ask the employee's name.\n",
+        "2. Create a list to store attendance status for five days.\n",
+        "3. Accept attendance as Present or Absent for each day.\n",
+        "4. Display the complete attendance record.\n",
+        "5. Count the number of present days.\n",
+        "6. Count the number of absent days.\n",
+        "7. Calculate the attendance percentage.\n",
+        "8. Check whether the employee has attended at least four days.\n",
+        "9. Allow the HR department to correct an attendance record for a particular day.\n",
+        "10. Display the updated attendance report.\n",
+        "Expected Concepts: Lists, loops, count(), indexing, updating elements, conditional statements."
+      ],
+      "metadata": {
+        "id": "fISinFUk0I1K"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "name=input(\"Employee Name:\")\n",
+        "attendance=[]\n",
+        "for i in range(5):\n",
+        "  status=input(\"Enter present/absent:\")\n",
+        "  attendance.append(status)\n",
+        "print(\"Attendance:\", attendance)\n",
+        "print(\"Present days:\", attendance.count(\"present\"))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "xuhILuILt5nF",
+        "outputId": "c03f7a77-1752-4c1b-cc80-3d2af9e0faf0"
+      },
+      "execution_count": 20,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Employee Name:dfd\n",
+            "Enter present/absent:dss\n",
+            "Enter present/absent:ds\n",
+            "Enter present/absent:ds\n",
+            "Enter present/absent:fd\n",
+            "Enter present/absent:fd\n",
+            "Attendance: ['dss', 'ds', 'ds', 'fd', 'fd']\n",
+            "Present days: 0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "name = input(\"Enter employee name: \")\n",
+        "\n",
+        "attendance = []\n",
+        "\n",
+        "for i in range(5):\n",
+        "    status = input(\"Enter Present/Absent: \")\n",
+        "    attendance.append(status.capitalize())\n",
+        "\n",
+        "print(\"Attendance:\", attendance)\n",
+        "\n",
+        "present = attendance.count(\"Present\")\n",
+        "absent = attendance.count(\"Absent\")\n",
+        "\n",
+        "print(\"Present Days:\", present)\n",
+        "print(\"Absent Days:\", absent)\n",
+        "\n",
+        "percentage = (present / 5) * 100\n",
+        "print(\"Attendance Percentage:\", percentage)\n",
+        "\n",
+        "if present >= 4:\n",
+        "    print(\"Attended at least four days\")\n",
+        "else:\n",
+        "    print(\"Attended less than four days\")\n",
+        "\n",
+        "pos = int(input(\"Enter day position: \"))\n",
+        "new_status = input(\"Enter new status: \")\n",
+        "\n",
+        "attendance[pos-1] = new_status.capitalize()\n",
+        "\n",
+        "print(\"Updated Attendance:\", attendance)\n",
+        "\n",
+        "present = attendance.count(\"Present\")\n",
+        "absent = attendance.count(\"Absent\")\n",
+        "\n",
+        "print(\"Updated Present Days:\", present)\n",
+        "print(\"Updated Absent Days:\", absent)\n",
+        "print(\"Updated Percentage:\", (present/5)*100)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8SpLg62gyOmm",
+        "outputId": "4dfc8f8b-02bc-4f7d-cd20-807650e97e67"
+      },
+      "execution_count": 21,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter employee name: Ravi\n",
+            "Enter Present/Absent: present\n",
+            "Enter Present/Absent: present\n",
+            "Enter Present/Absent: absent\n",
+            "Enter Present/Absent: Present\n",
+            "Enter Present/Absent: Present\n",
+            "Attendance: ['Present', 'Present', 'Absent', 'Present', 'Present']\n",
+            "Present Days: 4\n",
+            "Absent Days: 1\n",
+            "Attendance Percentage: 80.0\n",
+            "Attended at least four days\n",
+            "Enter day position: 3\n",
+            "Enter new status: Present\n",
+            "Updated Attendance: ['Present', 'Present', 'Present', 'Present', 'Present']\n",
+            "Updated Present Days: 5\n",
+            "Updated Absent Days: 0\n",
+            "Updated Percentage: 100.0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "** Question 4**\n",
+        "A hospital wants to manage patients using a queue. Normally, patients are added at the end of the queue, and the patient who arrives first should be served first. However, emergency patients must be given priority.\n",
+        "\n",
+        "Develop a simple patient queue management system using Python lists.\n",
+        "\n",
+        "Requirements:\n",
+        "1. Create an empty patient queue.\n",
+        "2. Accept patient names and add them to the queue.\n",
+        "3. Display all waiting patients.\n",
+        "4. Add a new patient at the end of the queue.\n",
+        "5. If an emergency patient arrives, insert that patient at the beginning of the queue.\n",
+        "6. Remove the first patient when the doctor is ready to consult.\n",
+        "7. Display the next patient waiting for consultation.\n",
+        "8. Check whether a particular patient is waiting.\n",
+        "9. Display the total number of waiting patients.\n",
+        "10. Display the remaining queue after every consultation.\n",
+        "Expected Concepts: append(), insert(), pop(0), len(), membership operator and list indexing."
+      ],
+      "metadata": {
+        "id": "mHZv2RSw0byc"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "queue = []\n",
+        "\n",
+        "n = int(input(\"Enter number of patients: \"))\n",
+        "\n",
+        "for i in range(n):\n",
+        "    name = input(\"Enter patient name: \")\n",
+        "    queue.append(name)\n",
+        "\n",
+        "print(\"Patient Queue:\", queue)\n",
+        "\n",
+        "# Add emergency patient\n",
+        "name = input(\"Enter emergency patient name: \")\n",
+        "queue.insert(0, name)\n",
+        "\n",
+        "print(\"Updated Queue:\", queue)\n",
+        "\n",
+        "# Check patient\n",
+        "search = input(\"Enter patient name to search: \")\n",
+        "\n",
+        "if search in queue:\n",
+        "    print(\"Patient is waiting\")\n",
+        "else:\n",
+        "    print(\"Patient is not waiting\")\n",
+        "\n",
+        "print(\"Total Waiting Patients:\", len(queue))\n",
+        "\n",
+        "# Consult first patient\n",
+        "if len(queue) > 0:\n",
+        "    patient = queue.pop(0)\n",
+        "    print(\"Consulting Patient:\", patient)\n",
+        "\n",
+        "print(\"Remaining Queue:\", queue)\n",
+        "print(\"Total Waiting Patients:\", len(queue))\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "El86vTwbykbg",
+        "outputId": "b8ea61e2-ed9a-4d82-cd41-9d6be75a779e"
+      },
+      "execution_count": 22,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter number of patients: 3\n",
+            "Enter patient name: Ravi\n",
+            "Enter patient name: Priya\n",
+            "Enter patient name: Kiran\n",
+            "Patient Queue: ['Ravi', 'Priya', 'Kiran']\n",
+            "Enter emergency patient name: Arun\n",
+            "Updated Queue: ['Arun', 'Ravi', 'Priya', 'Kiran']\n",
+            "Enter patient name to search: Ravi\n",
+            "Patient is waiting\n",
+            "Total Waiting Patients: 4\n",
+            "Consulting Patient: Arun\n",
+            "Remaining Queue: ['Ravi', 'Priya', 'Kiran']\n",
+            "Total Waiting Patients: 3\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "** Question 5**\n",
+        "\n",
+        "A cinema theatre wants to develop a basic seat booking management system. The theatre has 20 seats, and each seat can either be available or booked.\n",
+        "\n",
+        "The booking system should maintain the seat information using a Python list.\n",
+        "\n",
+        "Requirements:\n",
+        "1. Create a list containing 20 seats initially marked as Available.\n",
+        "2. Display all seat statuses.\n",
+        "3. Ask the customer to enter the seat number they want to book.\n",
+        "4. Check whether the selected seat is available.\n",
+        "5. If available, update its status to Booked.\n",
+        "6. If already booked, display an appropriate message.\n",
+        "7. Allow customers to cancel their bookings.\n",
+        "8. Update the corresponding seat status to Available.\n",
+        "9. Display the total number of booked seats.\n",
+        "10. Display the total number of available seats.\n",
+        "11. Display all booked seat numbers using list indexing or a loop.\n",
+        "12. Display seats from 1 to 10 using slicing.\n",
+        "Expected Concepts: List creation, indexing, updating, slicing, count(), loops and conditions."
+      ],
+      "metadata": {
+        "id": "lEhNULeO0pa2"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "# Create 20 available seats\n",
+        "seats = [\"Available\"] * 20\n",
+        "\n",
+        "print(\"Initial Seats:\", seats)\n",
+        "\n",
+        "# Book a seat\n",
+        "seat = int(input(\"Enter seat number to book: \"))\n",
+        "\n",
+        "if seats[seat-1] == \"Available\":\n",
+        "    seats[seat-1] = \"Booked\"\n",
+        "    print(\"Seat booked successfully\")\n",
+        "else:\n",
+        "    print(\"Seat already booked\")\n",
+        "\n",
+        "# Count seats\n",
+        "print(\"Booked Seats:\", seats.count(\"Booked\"))\n",
+        "print(\"Available Seats:\", seats.count(\"Available\"))\n",
+        "\n",
+        "# Display booked seat numbers\n",
+        "print(\"Booked Seat Numbers:\")\n",
+        "\n",
+        "for i in range(20):\n",
+        "    if seats[i] == \"Booked\":\n",
+        "        print(i+1)\n",
+        "\n",
+        "# Display first 10 seats\n",
+        "print(\"First 10 Seats:\", seats[:10])\n",
+        "\n",
+        "# Cancel booking\n",
+        "seat = int(input(\"Enter seat number to cancel: \"))\n",
+        "\n",
+        "if seats[seat-1] == \"Booked\":\n",
+        "    seats[seat-1] = \"Available\"\n",
+        "    print(\"Booking cancelled successfully\")\n",
+        "else:\n",
+        "    print(\"Seat is not booked\")\n",
+        "\n",
+        "# Final seat details\n",
+        "print(\"Final Seats:\", seats)\n",
+        "print(\"Final Booked Seats:\", seats.count(\"Booked\"))\n",
+        "print(\"Final Available Seats:\", seats.count(\"Available\"))\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "PTIn3JZGy3up",
+        "outputId": "530966f0-8ad3-4879-df11-70346040b54d"
+      },
+      "execution_count": 23,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Initial Seats: ['Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available']\n",
+            "Enter seat number to book: 5\n",
+            "Seat booked successfully\n",
+            "Booked Seats: 1\n",
+            "Available Seats: 19\n",
+            "Booked Seat Numbers:\n",
+            "5\n",
+            "First 10 Seats: ['Available', 'Available', 'Available', 'Available', 'Booked', 'Available', 'Available', 'Available', 'Available', 'Available']\n",
+            "Enter seat number to cancel: 5\n",
+            "Booking cancelled successfully\n",
+            "Final Seats: ['Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available', 'Available']\n",
+            "Final Booked Seats: 0\n",
+            "Final Available Seats: 20\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "d8w5FIZPy4aX"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
